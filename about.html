@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Jesmi Élite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .about-hero { position:relative; padding:120px 28px 80px; text-align:center; overflow:hidden; }
+    .about-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(106,13,173,0.4),transparent); z-index:0; }
+    .about-hero * { position:relative; z-index:1; }
+    .about-hero h1 { font-family:var(--font-display); font-size:clamp(2.5rem,7vw,5rem); font-weight:900; color:#fff; margin-bottom:20px; }
+    .about-hero p { color:var(--text-muted); font-size:1.1rem; max-width:620px; margin:0 auto; line-height:1.8; }
+    .about-story { max-width:1100px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-bottom:80px; }
+    .about-img { height:500px; border-radius:24px; background-image:url('images/brand_story_banner.png'); background-size:cover; background-position:center; border:1px solid var(--glass-border); box-shadow:0 20px 60px rgba(155,48,255,0.25); }
+    .about-text h2 { font-family:var(--font-display); font-size:2.2rem; color:#fff; margin-bottom:16px; font-weight:800; }
+    .about-text p { color:var(--text-muted); line-height:1.8; margin-bottom:16px; }
+    .about-values { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:1100px; margin:0 auto 80px; padding:0 28px; }
+    .value-card { background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(20px); border-radius:20px; padding:32px 24px; text-align:center; transition:var(--transition); }
+    .value-card:hover { border-color:var(--accent); transform:translateY(-6px); box-shadow:0 12px 40px rgba(155,48,255,0.3); }
+    .value-icon { font-size:2.5rem; display:block; margin-bottom:14px; }
+    .value-card h3 { font-family:var(--font-display); font-size:1.15rem; color:#fff; margin-bottom:8px; }
+    .value-card p { font-size:0.85rem; color:var(--text-muted); line-height:1.6; }
+    .stats-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:1100px; margin:0 auto 80px; padding:0 28px; }
+    .stat-card { background:linear-gradient(135deg,var(--primary-dark),rgba(106,13,173,0.5)); border:1px solid var(--glass-border); border-radius:16px; padding:32px; text-align:center; }
+    .stat-card .stat-num { font-family:var(--font-display); font-size:2.5rem; font-weight:900; color:#fff; display:block; }
+    .stat-card .stat-label { font-size:0.82rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; }
+    @media(max-width:768px) { .about-story{grid-template-columns:1fr} .about-img{height:280px} .about-values{grid-template-columns:1fr} .stats-strip{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+  <div class="announcement-bar"><div class="ticker-wrapper"><div class="ticker"><span>✨ Free Shipping above ₹999 &nbsp;|&nbsp; 👑 Born in India. Loved Worldwide. &nbsp;|&nbsp; 💜 Every woman deserves to feel like royalty. &nbsp;|&nbsp; ✨ Free Shipping above ₹999</span></div></div></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><a href="index.html"><span class="logo-icon">♛</span><span class="logo-text">Jesmi <em>Élite</em></span></a></div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="collections.html?filter=new" class="nav-link">New Arrivals</a>
+        <a href="collections.html?filter=sale" class="nav-link nav-sale">Sale 🔥</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <a href="account.html?tab=wishlist" class="nav-icon-btn"><i class="fas fa-heart"></i><span class="badge" id="wishlistBadge"></span></a>
+        <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge"></span></a>
+        <a href="account.html" class="nav-icon-btn"><i class="fas fa-user"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="about-hero">
+    <p style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-bottom:12px;">Our Story</p>
+    <h1>Born from a <span class="script-accent">Dream</span></h1>
+    <p>Jesmi Élite was created with one belief — that every woman, at every age and every stage of life, deserves to feel utterly royal, breathtakingly beautiful, and unstoppably confident.</p>
+  </div>
+
+  <!-- Brand Story -->
+  <div class="about-story">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <p class="brand-eyebrow" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;">The Beginning</p>
+      <h2>Elegance for <span class="accent">Every Woman</span></h2>
+      <p>Jesmi Élite began as a passion project — a vision to bring luxury fashion within reach of every Indian woman, without compromising on quality, authenticity, or craftsmanship.</p>
+      <p>From handloom sarees woven with generations of tradition, to contemporary western silhouettes that speak the language of the modern woman — our collections are a love letter to the diversity and strength of womanhood.</p>
+      <p>Every piece in our catalogue is carefully curated, quality-checked, and crafted to make you feel like you're wearing art. Because that's what you deserve.</p>
+      <div style="margin-top:24px;">
+        <a href="contact.html" class="btn-primary glow-btn">Connect With Us <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-card"><span class="stat-num">10K+</span><span class="stat-label">Happy Customers</span></div>
+    <div class="stat-card"><span class="stat-num">500+</span><span class="stat-label">Luxury Styles</span></div>
+    <div class="stat-card"><span class="stat-num">4.9 ★</span><span class="stat-label">Average Rating</span></div>
+    <div class="stat-card"><span class="stat-num">Pan India</span><span class="stat-label">Delivery</span></div>
+  </div>
+
+  <!-- Values -->
+  <div style="text-align:center;padding:0 28px 32px;"><h2 style="font-family:var(--font-display);font-size:2rem;color:#fff;">Our <span class="accent">Values</span></h2></div>
+  <div class="about-values">
+    <div class="value-card">
+      <span class="value-icon">👑</span>
+      <h3>Royal Quality</h3>
+      <p>Every fabric, every stitch, every detail — curated with uncompromising standards worthy of royalty.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🌟</span>
+      <h3>Inclusive Fashion</h3>
+      <p>Fashion for all — we celebrate every size, every age, every style. You belong here.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">💜</span>
+      <h3>Customer First</h3>
+      <p>From 24/7 support to hassle-free returns — your happiness is our highest priority, always.</p>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-card">
+      <div class="newsletter-sparkles"></div>
+      <span class="newsletter-emoji">👑</span>
+      <h2>Wear the Future. <span class="script-accent">Own the Elegance.</span></h2>
+      <p>Join thousands of queens in the Jesmi Élite family. Get exclusive drops, styling tips, and offers.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Your email address..." required />
+        <button type="submit" class="btn-primary glow-btn">Join the Circle <i class="fas fa-crown"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><span class="logo-icon">♛</span> Jesmi <em>Élite</em></a>
+        <p class="footer-tagline">Wear the Future. Own the Elegance.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/jezzx.___" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919384966196" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:antojeffin2005@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919384966196"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="about.html">About Us</a>
+        <a href="#">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="collections.html">Collections</a>
+        <a href="cart.html">Cart</a>
+        <a href="tracking.html">Track Order</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>Made with ❤️ in India &nbsp;|&nbsp; © 2025 Jesmi Élite. All rights reserved.</p></div>
+  </footer>
+
+  <a href="https://wa.me/919384966196?text=Hi%20Jesmi%20%C3%89lite!%20I%20need%20help%20with%20my%20order%20%F0%9F%91%97" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="wa-pulse"></span></a>
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mob-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="collections.html" class="mob-nav-item"><i class="fas fa-th-large"></i><span>Shop</span></a>
+    <a href="account.html?tab=wishlist" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+    <a href="cart.html" class="mob-nav-item"><i class="fas fa-shopping-bag"></i><span>Cart</span></a>
+    <a href="account.html" class="mob-nav-item active"><i class="fas fa-user"></i><span>Account</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{initCursor();initNavbar();initMobileMenu();updateBadges();});</script>
+</body>
+</html>

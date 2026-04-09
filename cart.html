@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — Jesmi Élite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cart-layout { max-width:1200px; margin:0 auto; padding:40px 28px 100px; display:grid; grid-template-columns:1fr 360px; gap:32px; }
+    .cart-title { font-family:var(--font-display); font-size:2rem; font-weight:800; color:#fff; margin-bottom:28px; }
+    .cart-item { display:grid; grid-template-columns:100px 1fr auto; gap:16px; align-items:start; background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius); padding:20px; backdrop-filter:blur(12px); margin-bottom:16px; transition:var(--transition); }
+    .cart-item:hover { border-color:var(--accent); }
+    .cart-item-img { width:100px; height:100px; object-fit:cover; border-radius:8px; }
+    .cart-item-name { font-family:var(--font-display); font-size:1rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .cart-item-meta { font-size:0.8rem; color:var(--text-muted); margin-bottom:10px; }
+    .cart-item-price { font-size:1.1rem; font-weight:700; color:#fff; }
+    .cart-item-remove { color:var(--text-muted); cursor:pointer; font-size:0.8rem; transition:var(--transition); margin-top:8px; }
+    .cart-item-remove:hover { color:#ff6eb4; }
+    .cart-item-right { text-align:right; }
+    .free-shipping-bar { margin-bottom:28px; }
+    .shipping-bar-text { font-size:0.82rem; color:var(--text-muted); margin-bottom:8px; }
+    .shipping-bar-text span { color:#4ade80; font-weight:600; }
+    .bar-track { height:6px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),#4ade80); border-radius:4px; transition:width 0.5s ease; }
+    .order-summary { background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(20px); border-radius:var(--radius); padding:28px; position:sticky; top:96px; height:fit-content; }
+    .summary-title { font-family:var(--font-display); font-size:1.15rem; color:#fff; margin-bottom:20px; }
+    .summary-row { display:flex; justify-content:space-between; font-size:0.88rem; color:var(--text-muted); margin-bottom:10px; }
+    .summary-row.total { color:#fff; font-weight:700; font-size:1rem; margin-top:12px; padding-top:12px; border-top:1px solid var(--glass-border); }
+    .coupon-row { display:flex; gap:8px; margin:16px 0; }
+    .coupon-input { flex:1; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); color:#fff; padding:10px 14px; border-radius:8px; font-size:0.85rem; outline:none; }
+    .coupon-input::placeholder { color:rgba(255,255,255,0.3); }
+    .trust-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .trust-badge { font-size:0.72rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; }
+    .trust-badge i { color:var(--accent); }
+    @media(max-width:900px) { .cart-layout { grid-template-columns:1fr; } .order-summary { position:relative; top:0; } }
+    @media(max-width:600px) { .cart-item { grid-template-columns:80px 1fr; } .cart-item-right { grid-column:2; } }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+  <div class="announcement-bar"><div class="ticker-wrapper"><div class="ticker"><span>✨ Free Shipping above ₹999 &nbsp;|&nbsp; 💎 ELITE10 for 10% off &nbsp;|&nbsp; 🔄 Easy Returns &nbsp;|&nbsp; ✨ Free Shipping above ₹999</span></div></div></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><a href="index.html"><span class="logo-icon">♛</span><span class="logo-text">Jesmi <em>Élite</em></span></a></div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="collections.html?filter=new" class="nav-link">New Arrivals</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <a href="account.html?tab=wishlist" class="nav-icon-btn"><i class="fas fa-heart"></i><span class="badge" id="wishlistBadge"></span></a>
+        <a href="cart.html" class="nav-icon-btn active"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge"></span></a>
+        <a href="account.html" class="nav-icon-btn"><i class="fas fa-user"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="cart-layout">
+    <div>
+      <h1 class="cart-title">Shopping <span class="accent">Cart</span></h1>
+
+      <!-- Free shipping bar -->
+      <div class="free-shipping-bar">
+        <p class="shipping-bar-text">You're <span>₹700 away</span> from FREE shipping! 🚚</p>
+        <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItems">
+        <div class="cart-item">
+          <img src="images/category_ethnic.png" alt="Royal Silk Lehenga" class="cart-item-img" />
+          <div>
+            <p class="cart-item-name">Royal Silk Lehenga</p>
+            <p class="cart-item-meta">Size: S &nbsp;|&nbsp; Color: Deep Purple</p>
+            <div class="qty-control" style="width:fit-content;">
+              <button class="qty-btn" onclick="this.nextElementSibling.textContent=Math.max(1,parseInt(this.nextElementSibling.textContent)-1)"><i class="fas fa-minus"></i></button>
+              <span class="qty-val">1</span>
+              <button class="qty-btn" onclick="this.previousElementSibling.textContent=parseInt(this.previousElementSibling.textContent)+1"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <p class="cart-item-price">₹4,299</p>
+            <p style="font-size:0.75rem;color:var(--text-muted);text-decoration:line-through;">₹7,999</p>
+            <p class="cart-item-remove" onclick="this.closest('.cart-item').remove(); showToast('Item removed')"><i class="fas fa-trash-alt"></i> Remove</p>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;cursor:pointer;">Save for Later</p>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="images/products_collection.png" alt="Pearl Drop Necklace" class="cart-item-img" />
+          <div>
+            <p class="cart-item-name">Pearl Drop Necklace Set</p>
+            <p class="cart-item-meta">Size: Free Size &nbsp;|&nbsp; Color: Silver</p>
+            <div class="qty-control" style="width:fit-content;">
+              <button class="qty-btn" onclick="this.nextElementSibling.textContent=Math.max(1,parseInt(this.nextElementSibling.textContent)-1)"><i class="fas fa-minus"></i></button>
+              <span class="qty-val">1</span>
+              <button class="qty-btn" onclick="this.previousElementSibling.textContent=parseInt(this.previousElementSibling.textContent)+1"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <p class="cart-item-price">₹1,299</p>
+            <p style="font-size:0.75rem;color:var(--text-muted);text-decoration:line-through;">₹2,499</p>
+            <p class="cart-item-remove" onclick="this.closest('.cart-item').remove(); showToast('Item removed')"><i class="fas fa-trash-alt"></i> Remove</p>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;cursor:pointer;">Save for Later</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Add-ons -->
+      <div style="margin-top:32px;">
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;color:#fff;margin-bottom:16px;">You Might Also Need</h3>
+        <div class="products-grid" style="grid-template-columns:repeat(3,1fr);" id="addonsGrid"></div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h3 class="summary-title">Order Summary</h3>
+      <div class="summary-row"><span>Subtotal (2 items)</span><span>₹5,598</span></div>
+      <div class="summary-row"><span>Shipping</span><span style="color:#ff6eb4">+₹99</span></div>
+      <div class="summary-row"><span>Discount (ELITE10)</span><span style="color:#4ade80">−₹559</span></div>
+      <div class="summary-row"><span>GST (5%)</span><span>₹252</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹5,390</span></div>
+
+      <div class="coupon-row">
+        <input type="text" class="coupon-input" placeholder="Enter coupon code..." id="couponInput" value="ELITE10" />
+        <button class="btn-primary glow-btn" style="padding:10px 16px;font-size:0.82rem;" onclick="showToast('🎉 Coupon ELITE10 applied! 10% off.')">Apply</button>
+      </div>
+      <p style="font-size:0.75rem;color:#4ade80;margin-bottom:16px;">✅ Coupon applied — Saving ₹559!</p>
+
+      <a href="checkout.html" class="btn-primary glow-btn" style="display:flex;justify-content:center;width:100%;padding:16px;font-size:1rem;text-align:center;border-radius:12px;">
+        <i class="fas fa-lock"></i>&nbsp; Proceed to Checkout
+      </a>
+      <a href="collections.html" class="btn-ghost" style="display:flex;justify-content:center;width:100%;margin-top:10px;padding:12px;border-radius:12px;font-size:0.85rem;">
+        Continue Shopping
+      </a>
+
+      <div class="trust-row">
+        <div class="trust-badge"><i class="fas fa-lock"></i> SSL Secured</div>
+        <div class="trust-badge"><i class="fas fa-shield-alt"></i> Safe Payment</div>
+        <div class="trust-badge"><i class="fas fa-undo"></i> Easy Returns</div>
+      </div>
+      <div style="margin-top:16px;">
+        <p style="font-size:0.72rem;color:var(--text-muted);margin-bottom:8px;">Accepted Payments:</p>
+        <div class="payment-icons"><span>💳 UPI</span><span>Visa</span><span>MC</span><span>RuPay</span><span>COD</span></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/919384966196?text=Hi%20Jesmi%20%C3%89lite!%20I%20need%20help%20with%20my%20order%20%F0%9F%91%97" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="wa-pulse"></span></a>
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mob-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="collections.html" class="mob-nav-item"><i class="fas fa-th-large"></i><span>Shop</span></a>
+    <a href="account.html?tab=wishlist" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+    <a href="cart.html" class="mob-nav-item active"><i class="fas fa-shopping-bag"></i><span>Cart</span></a>
+    <a href="account.html" class="mob-nav-item"><i class="fas fa-user"></i><span>Account</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { initCursor(); initNavbar(); initMobileMenu(); updateBadges(); renderProducts('addonsGrid', products.slice(4,7)); });
+  </script>
+</body>
+</html>

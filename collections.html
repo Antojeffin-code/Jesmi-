@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — Jesmi Élite</title>
+  <meta name="description" content="Browse all luxury women's fashion collections at Jesmi Élite. Filter by category, size, price, and occasion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .plp-layout { display:grid; grid-template-columns:260px 1fr; gap:32px; max-width:1400px; margin:0 auto; padding:32px 28px 80px; }
+    .filters-sidebar { position:sticky; top:96px; height:fit-content; background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(20px); border-radius:var(--radius); padding:28px; }
+    .filter-title { font-family:var(--font-display); font-size:1.1rem; color:#fff; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; }
+    .filter-clear { font-size:0.75rem; color:var(--accent); cursor:pointer; font-family:var(--font-body); }
+    .filter-group { margin-bottom:24px; border-bottom:1px solid var(--glass-border); padding-bottom:20px; }
+    .filter-group:last-child { border-bottom:none; margin-bottom:0; }
+    .filter-group-label { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
+    .filter-options { display:flex; flex-direction:column; gap:8px; }
+    .filter-option { display:flex; align-items:center; gap:10px; font-size:0.87rem; color:var(--text-muted); cursor:pointer; transition:var(--transition); }
+    .filter-option:hover { color:#fff; }
+    .filter-option input[type="checkbox"] { appearance:none; width:16px; height:16px; border:1.5px solid var(--glass-border); border-radius:4px; background:transparent; cursor:pointer; position:relative; transition:var(--transition); }
+    .filter-option input[type="checkbox"]:checked { background:var(--accent); border-color:var(--accent); }
+    .filter-option input[type="checkbox"]:checked::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#fff; }
+    .price-range { display:flex; flex-direction:column; gap:8px; }
+    .price-range input[type="range"] { appearance:none; width:100%; height:4px; background:linear-gradient(to right,var(--accent) 0%,var(--accent) 50%,rgba(255,255,255,0.1) 50%); border-radius:4px; }
+    .price-range input[type="range"]::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:var(--accent); cursor:pointer; box-shadow:0 0 8px rgba(155,48,255,0.6); }
+    .price-display { font-size:0.82rem; color:var(--text-muted); text-align:right; }
+    .plp-main { }
+    .plp-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+    .plp-count { font-size:0.88rem; color:var(--text-muted); }
+    .sort-select { background:var(--glass); border:1px solid var(--glass-border); color:#fff; padding:9px 16px; border-radius:8px; font-size:0.85rem; font-family:var(--font-body); cursor:pointer; backdrop-filter:blur(10px); }
+    .sort-select option { background:var(--bg-2); }
+    .view-toggle { display:flex; gap:4px; }
+    .view-btn { width:34px; height:34px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.85rem; cursor:pointer; transition:var(--transition); background:var(--glass); border:1px solid var(--glass-border); }
+    .view-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .active-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .filter-chip { display:inline-flex; align-items:center; gap:6px; background:rgba(155,48,255,0.2); border:1px solid var(--accent); color:var(--accent-light); padding:5px 12px; border-radius:20px; font-size:0.78rem; }
+    .filter-chip button { background:none; border:none; color:var(--accent); font-size:0.85rem; cursor:pointer; line-height:1; }
+    @media(max-width:768px) { .plp-layout{grid-template-columns:1fr} .filters-sidebar{position:relative;top:0} }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <div class="announcement-bar">
+    <div class="ticker-wrapper"><div class="ticker">
+      <span>✨ Free Shipping above ₹999 &nbsp;&nbsp;|&nbsp;&nbsp; 💎 Use ELITE10 for 10% off &nbsp;&nbsp;|&nbsp;&nbsp; 🚚 Easy 15-Day Returns &nbsp;&nbsp;|&nbsp;&nbsp; ✨ Free Shipping above ₹999 &nbsp;&nbsp;|&nbsp;&nbsp; 💎 Use ELITE10 for 10% off &nbsp;&nbsp;|&nbsp;&nbsp; 🚚 Easy 15-Day Returns</span>
+    </div></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><a href="index.html"><span class="logo-icon">♛</span><span class="logo-text">Jesmi <em>Élite</em></span></a></div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="collections.html" class="nav-link active">Collections</a>
+        <a href="collections.html?filter=new" class="nav-link">New Arrivals</a>
+        <a href="collections.html?filter=sale" class="nav-link nav-sale">Sale 🔥</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <a href="account.html?tab=wishlist" class="nav-icon-btn"><i class="fas fa-heart"></i><span class="badge" id="wishlistBadge"></span></a>
+        <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge"></span></a>
+        <a href="account.html" class="nav-icon-btn"><i class="fas fa-user"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PLP Hero -->
+  <div style="padding:64px 28px 0;max-width:1400px;margin:0 auto;">
+    <h1 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;margin-bottom:8px;">
+      All <span class="accent">Collections</span>
+    </h1>
+    <p style="color:var(--text-muted);margin-bottom:0;">Discover your perfect style from our luxury collection</p>
+  </div>
+
+  <div class="plp-layout">
+    <!-- FILTERS -->
+    <aside class="filters-sidebar">
+      <p class="filter-title">Filters <span class="filter-clear" onclick="clearAllFilters()">Clear All</span></p>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Category</p>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','ethnic')" /> Ethnic Wear</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','western')" /> Western Wear</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','fusion')" /> Fusion</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','bags')" /> Bags</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','jewellery')" /> Jewellery</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter('cat','footwear')" /> Footwear</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Size</p>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" /> XS</label>
+          <label class="filter-option"><input type="checkbox" /> S</label>
+          <label class="filter-option"><input type="checkbox" /> M</label>
+          <label class="filter-option"><input type="checkbox" /> L</label>
+          <label class="filter-option"><input type="checkbox" /> XL</label>
+          <label class="filter-option"><input type="checkbox" /> XXL</label>
+          <label class="filter-option"><input type="checkbox" /> Free Size</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Price Range</p>
+        <div class="price-range">
+          <input type="range" min="499" max="15000" value="7500" id="priceRange" oninput="document.getElementById('priceDisplay').textContent='Up to ₹'+this.value.toLocaleString('en-IN')" />
+          <p class="price-display" id="priceDisplay">Up to ₹7,500</p>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Occasion</p>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" /> Festive / Wedding</label>
+          <label class="filter-option"><input type="checkbox" /> Workwear</label>
+          <label class="filter-option"><input type="checkbox" /> Party Night</label>
+          <label class="filter-option"><input type="checkbox" /> Casual Luxe</label>
+          <label class="filter-option"><input type="checkbox" /> Summer Edit</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group-label">Rating</p>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" /> ★★★★★ 5.0</label>
+          <label class="filter-option"><input type="checkbox" /> ★★★★☆ 4+</label>
+          <label class="filter-option"><input type="checkbox" /> ★★★☆☆ 3+</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN PRODUCTS -->
+    <main class="plp-main">
+      <div class="plp-toolbar">
+        <p class="plp-count" id="plpCount">Showing 8 products</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <select class="sort-select" onchange="sortProducts(this.value)">
+            <option value="newest">Newest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="popular">Most Popular</option>
+            <option value="rated">Top Rated</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid View"><i class="fas fa-th"></i></button>
+            <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List View"><i class="fas fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="products-grid" id="plpGrid"></div>
+    </main>
+  </div>
+
+  <a href="https://wa.me/919384966196?text=Hi%20Jesmi%20%C3%89lite!%20I%20need%20help%20with%20my%20order%20%F0%9F%91%97" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="wa-pulse"></span></a>
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mob-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="collections.html" class="mob-nav-item active"><i class="fas fa-th-large"></i><span>Shop</span></a>
+    <a href="account.html?tab=wishlist" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+    <a href="cart.html" class="mob-nav-item"><i class="fas fa-shopping-bag"></i><span>Cart</span></a>
+    <a href="account.html" class="mob-nav-item"><i class="fas fa-user"></i><span>Account</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('plpGrid', products);
+      updateBadges();
+      document.getElementById('plpCount').textContent = `Showing ${products.length} products`;
+      initNavbar(); initMobileMenu(); initCursor();
+    });
+    function applyFilter(type, val) { showToast('🔍 Filter applied: ' + val); }
+    function clearAllFilters() { document.querySelectorAll('.filter-option input').forEach(cb=>cb.checked=false); showToast('Filters cleared'); }
+    function sortProducts(val) { showToast('✨ Sorted: ' + val); }
+    function setView(v) {
+      const grid = document.getElementById('plpGrid');
+      if(v==='list') { grid.style.gridTemplateColumns='1fr'; document.getElementById('listViewBtn').classList.add('active'); document.getElementById('gridViewBtn').classList.remove('active'); }
+      else { grid.style.gridTemplateColumns=''; document.getElementById('gridViewBtn').classList.add('active'); document.getElementById('listViewBtn').classList.remove('active'); }
+    }
+  </script>
+</body>
+</html>

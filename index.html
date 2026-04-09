@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesmi Élite — Wear the Future. Own the Elegance.</title>
+  <meta name="description" content="Jesmi Élite — Luxury Women's Fashion & Accessories. Curated ethnic, western, and fusion wear for every woman. Shop new arrivals, bestsellers, and exclusive collections." />
+  <meta property="og:title" content="Jesmi Élite — Wear the Future. Own the Elegance." />
+  <meta property="og:description" content="Luxury women's fashion for every woman — teens to adults. Shop now." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#3B0066" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p>We use cookies to enhance your experience. <a href="legal.html#cookies">Learn more</a></p>
+    <button onclick="acceptCookies()" class="btn-cookie">Accept All</button>
+    <button onclick="declineCookies()" class="btn-cookie-outline">Decline</button>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="ticker-wrapper">
+      <div class="ticker">
+        <span>✨ Free Shipping above ₹999 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 👑 New Arrivals Every Friday &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 💎 Use code ELITE10 for 10% off your first order &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 🚚 Easy 15-Day Returns &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ✨ Free Shipping above ₹999 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 👑 New Arrivals Every Friday &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 💎 Use code ELITE10 for 10% off your first order &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 🚚 Easy 15-Day Returns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">
+          <span class="logo-icon">♛</span>
+          <span class="logo-text">Jesmi <em>Élite</em></span>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <div class="nav-item-mega">
+          <a href="collections.html" class="nav-link">Collections <i class="fas fa-chevron-down nav-caret"></i></a>
+          <div class="mega-menu" id="megaMenu">
+            <div class="mega-grid">
+              <div class="mega-col">
+                <h4>By Category</h4>
+                <a href="collections.html?cat=ethnic">Ethnic Wear</a>
+                <a href="collections.html?cat=western">Western Wear</a>
+                <a href="collections.html?cat=fusion">Fusion</a>
+                <a href="collections.html?cat=bags">Bags</a>
+                <a href="collections.html?cat=footwear">Footwear</a>
+                <a href="collections.html?cat=jewellery">Jewellery</a>
+              </div>
+              <div class="mega-col">
+                <h4>By Occasion</h4>
+                <a href="collections.html?occ=festive">Festive</a>
+                <a href="collections.html?occ=workwear">Workwear</a>
+                <a href="collections.html?occ=party">Party Night</a>
+                <a href="collections.html?occ=casual">Casual Luxe</a>
+                <a href="collections.html?occ=summer">Summer Edit</a>
+              </div>
+              <div class="mega-preview">
+                <img src="images/category_ethnic.png" alt="Ethnic Wear Preview" />
+                <span>New Festive Collection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="collections.html?filter=new" class="nav-link">New Arrivals</a>
+        <a href="collections.html?filter=sale" class="nav-link nav-sale">Sale 🔥</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-icons">
+        <button class="nav-icon-btn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></button>
+        <a href="account.html?tab=wishlist" class="nav-icon-btn" aria-label="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="account.html" class="nav-icon-btn" aria-label="Account"><i class="fas fa-user"></i></a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for dresses, bags, jewellery..." autocomplete="off" />
+        <button id="searchClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions">
+        <p class="suggestion-label">Trending Searches</p>
+        <div class="suggestion-tags">
+          <span onclick="doSearch('Lehenga')">Lehenga</span>
+          <span onclick="doSearch('Silk Saree')">Silk Saree</span>
+          <span onclick="doSearch('Party Dress')">Party Dress</span>
+          <span onclick="doSearch('Handbag')">Handbag</span>
+          <span onclick="doSearch('Festive Wear')">Festive Wear</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-screen Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <button class="overlay-close" id="overlayClose"><i class="fas fa-times"></i></button>
+    <nav class="overlay-nav">
+      <a href="index.html">Home</a>
+      <a href="collections.html">Collections</a>
+      <a href="collections.html?filter=new">New Arrivals</a>
+      <a href="collections.html?filter=sale">Sale 🔥</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="overlay-contact">
+      <a href="https://wa.me/919384966196" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      <a href="https://instagram.com/jezzx.___" target="_blank"><i class="fab fa-instagram"></i> @jezzx.___</a>
+    </div>
+  </div>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="aurora-bg"></div>
+    <div class="hero-image-overlay" style="background-image: url('images/hero_fashion.png');"></div>
+
+    <div class="hero-content">
+      <p class="hero-pre-title">🌟 New Season, New You</p>
+      <h1 class="hero-title">Dress Like <span class="hero-title-accent">Royalty.</span></h1>
+      <p class="hero-subtitle">Curated luxury fashion for every woman.</p>
+      <div class="hero-ctas">
+        <a href="collections.html" class="btn-primary glow-btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+        <a href="collections.html?filter=new" class="btn-ghost">Explore Collection</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Luxury Styles</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Average Rating</span></div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORY STRIP ===================== -->
+  <section class="categories-section reveal-section">
+    <div class="section-header">
+      <h2 class="section-title">Shop by <span class="accent">Category</span></h2>
+    </div>
+    <div class="categories-scroll" id="categoryScroll">
+      <div class="category-card" onclick="location.href='collections.html?cat=ethnic'">
+        <div class="cat-img" style="background-image:url('images/category_ethnic.png')"></div>
+        <div class="cat-overlay"><span>Ethnic Wear</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=western'">
+        <div class="cat-img" style="background-image:url('images/category_western.png')"></div>
+        <div class="cat-overlay"><span>Western Wear</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=fusion'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#6A0DAD,#3B0066)"></div>
+        <div class="cat-overlay"><span>Fusion</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=bags'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#9B30FF,#6A0DAD)"></div>
+        <div class="cat-overlay"><span>Bags</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=footwear'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#3B0066,#1a0033)"></div>
+        <div class="cat-overlay"><span>Footwear</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=jewellery'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#C0C0C0,#9B30FF)"></div>
+        <div class="cat-overlay"><span>Jewellery</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?cat=accessories'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#6A0DAD,#9B30FF)"></div>
+        <div class="cat-overlay"><span>Accessories</span></div>
+      </div>
+      <div class="category-card" onclick="location.href='collections.html?filter=sale'">
+        <div class="cat-img" style="background:linear-gradient(135deg,#FF0080,#3B0066)"></div>
+        <div class="cat-overlay"><span>Sale 🔥</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEW ARRIVALS ===================== -->
+  <section class="products-section reveal-section" id="newArrivals">
+    <div class="section-header">
+      <h2 class="section-title">New <span class="accent">Arrivals</span></h2>
+      <p class="section-sub">Fresh drops every Friday. Don't miss out.</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected by JS -->
+    </div>
+    <div class="section-cta">
+      <a href="collections.html?filter=new" class="btn-primary glow-btn">View All New Arrivals <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===================== BRAND STORY BANNER ===================== -->
+  <section class="brand-story reveal-section">
+    <div class="brand-story-image" style="background-image:url('images/brand_story_banner.png')">
+      <div class="brand-story-overlay"></div>
+    </div>
+    <div class="brand-story-content">
+      <p class="brand-eyebrow">Our Story</p>
+      <h2 class="brand-story-title">Born from a <span class="script-accent">Dream</span></h2>
+      <p class="brand-story-text">
+        Jesmi Élite was born from a dream — that every woman deserves to feel like royalty, every single day. From our carefully curated collections to our premium quality fabrics, every piece tells a story of elegance, strength, and grace.
+      </p>
+      <a href="about.html" class="btn-ghost">Our Story <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===================== BESTSELLERS SLIDER ===================== -->
+  <section class="bestsellers-section reveal-section">
+    <div class="section-header">
+      <h2 class="section-title">🔥 Most <span class="accent">Loved</span></h2>
+      <p class="section-sub">Our community's all-time favorites</p>
+    </div>
+    <div class="slider-wrapper">
+      <button class="slider-btn slider-btn-left" id="sliderLeft"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-track" id="sliderTrack">
+        <!-- Injected by JS -->
+      </div>
+      <button class="slider-btn slider-btn-right" id="sliderRight"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- ===================== STYLE QUIZ ===================== -->
+  <section class="quiz-section reveal-section">
+    <div class="quiz-bg"></div>
+    <div class="quiz-container">
+      <div class="quiz-intro" id="quizIntro">
+        <span class="quiz-emoji">🧠</span>
+        <h2>Find Your <span class="accent">Style</span></h2>
+        <p>Answer 3 quick questions and we'll curate your perfect look!</p>
+        <button class="btn-primary glow-btn" onclick="startQuiz()">Start Style Quiz <i class="fas fa-sparkles"></i></button>
+      </div>
+      <div class="quiz-questions" id="quizQuestions" style="display:none">
+        <div class="quiz-step" id="step1" data-step="1">
+          <p class="quiz-q">What's your vibe?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-val="ethnic" onclick="selectQuizOpt(this,'q1')">🌸 Royal & Traditional</button>
+            <button class="quiz-opt" data-val="western" onclick="selectQuizOpt(this,'q1')">✨ Modern & Bold</button>
+            <button class="quiz-opt" data-val="fusion" onclick="selectQuizOpt(this,'q1')">🌟 Fusion Chic</button>
+          </div>
+        </div>
+        <div class="quiz-step" id="step2" data-step="2" style="display:none">
+          <p class="quiz-q">What occasion?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-val="festive" onclick="selectQuizOpt(this,'q2')">🎉 Festive/Wedding</button>
+            <button class="quiz-opt" data-val="workwear" onclick="selectQuizOpt(this,'q2')">💼 Work & Office</button>
+            <button class="quiz-opt" data-val="party" onclick="selectQuizOpt(this,'q2')">🌙 Party Night</button>
+          </div>
+        </div>
+        <div class="quiz-step" id="step3" data-step="3" style="display:none">
+          <p class="quiz-q">Your budget?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-val="budget" onclick="selectQuizOpt(this,'q3')">💰 Under ₹1,500</button>
+            <button class="quiz-opt" data-val="mid" onclick="selectQuizOpt(this,'q3')">💎 ₹1,500–₹5,000</button>
+            <button class="quiz-opt" data-val="premium" onclick="selectQuizOpt(this,'q3')">👑 Above ₹5,000</button>
+          </div>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" style="display:none">
+        <span class="result-emoji">✨</span>
+        <h3 class="result-title" id="resultTitle">Your Style is Ready!</h3>
+        <p id="resultText">Based on your choices, here are your perfect picks:</p>
+        <a id="resultLink" href="collections.html" class="btn-primary glow-btn">Shop Your Style <i class="fas fa-arrow-right"></i></a>
+        <button class="btn-ghost" onclick="resetQuiz()">Retake Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COLLECTIONS BENTO GRID ===================== -->
+  <section class="collections-section reveal-section">
+    <div class="section-header">
+      <h2 class="section-title">Our <span class="accent">Collections</span></h2>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-cell bento-large" style="background:linear-gradient(135deg,#3B0066 0%,#6A0DAD 100%)">
+        <div class="bento-overlay">
+          <h3>Summer Edit</h3>
+          <p>142 Styles</p>
+          <a href="collections.html?occ=summer" class="bento-cta">Explore →</a>
+        </div>
+      </div>
+      <div class="bento-cell bento-tall" style="background:linear-gradient(160deg,#6A0DAD,#9B30FF)">
+        <div class="bento-overlay">
+          <h3>Festive</h3>
+          <p>89 Styles</p>
+          <a href="collections.html?occ=festive" class="bento-cta">Explore →</a>
+        </div>
+      </div>
+      <div class="bento-cell" style="background:linear-gradient(135deg,#9B30FF,#C0C0C0)">
+        <div class="bento-overlay">
+          <h3>Workwear</h3>
+          <p>67 Styles</p>
+          <a href="collections.html?occ=workwear" class="bento-cta">Explore →</a>
+        </div>
+      </div>
+      <div class="bento-cell" style="background:linear-gradient(135deg,#1a0033,#6A0DAD)">
+        <div class="bento-overlay">
+          <h3>Party Night</h3>
+          <p>53 Styles</p>
+          <a href="collections.html?occ=party" class="bento-cta">Explore →</a>
+        </div>
+      </div>
+      <div class="bento-cell bento-wide" style="background:linear-gradient(90deg,#3B0066,#C0C0C0,#6A0DAD)">
+        <div class="bento-overlay">
+          <h3>Casual Luxe</h3>
+          <p>110 Styles</p>
+          <a href="collections.html?occ=casual" class="bento-cta">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LUXURY FEATURES STRIP ===================== -->
+  <section class="features-strip reveal-section">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <h4>Free Shipping</h4>
+        <p>On all orders above ₹999</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-undo-alt"></i></div>
+        <h4>Easy Returns</h4>
+        <p>Hassle-free 15-day returns</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+        <h4>Secure Payment</h4>
+        <p>100% safe & encrypted</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <h4>24/7 Style Support</h4>
+        <p>We're always here for you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="testimonials-section reveal-section">
+    <div class="section-header">
+      <h2 class="section-title">What our <span class="accent">Queens</span> Say</h2>
+      <p class="section-sub">10,000+ Happy Customers & Counting</p>
+    </div>
+    <div class="testimonials-marquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTAGRAM / LOOKBOOK ===================== -->
+  <section class="instagram-section reveal-section">
+    <div class="section-header">
+      <h2 class="section-title">Style <span class="accent">Lookbook</span></h2>
+      <p class="section-sub">Follow us <a href="https://instagram.com/jezzx.___" target="_blank" class="insta-link">@jezzx.___</a></p>
+    </div>
+    <div class="lookbook-grid">
+      <div class="look-item" style="background:linear-gradient(135deg,#3B0066,#9B30FF)">
+        <div class="look-overlay"><span>Shop This Look</span></div>
+      </div>
+      <div class="look-item look-tall" style="background:linear-gradient(135deg,#6A0DAD,#C0C0C0)">
+        <div class="look-overlay"><span>Shop This Look</span></div>
+      </div>
+      <div class="look-item" style="background:linear-gradient(135deg,#1a0033,#6A0DAD)">
+        <div class="look-overlay"><span>Shop This Look</span></div>
+      </div>
+      <div class="look-item look-wide" style="background-image:url('images/products_collection.png');background-size:cover;background-position:center">
+        <div class="look-overlay"><span>Shop This Look</span></div>
+      </div>
+      <div class="look-item" style="background:linear-gradient(135deg,#9B30FF,#1a0033)">
+        <div class="look-overlay"><span>Shop This Look</span></div>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="https://instagram.com/jezzx.___" target="_blank" class="btn-ghost"><i class="fab fa-instagram"></i> Follow us on Instagram</a>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <section class="newsletter-section reveal-section">
+    <div class="newsletter-card">
+      <div class="newsletter-sparkles"></div>
+      <span class="newsletter-emoji">✉️</span>
+      <h2>Join the <span class="script-accent">Élite</span> Circle</h2>
+      <p>Subscribe and get <strong>10% off your first order</strong> + exclusive early access to new drops.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Your email address..." required id="newsletterEmail" />
+        <button type="submit" class="btn-primary glow-btn">Subscribe <i class="fas fa-crown"></i></button>
+      </form>
+      <p class="newsletter-fine">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><span class="logo-icon">♛</span> Jesmi <em>Élite</em></a>
+        <p class="footer-tagline">Wear the Future. Own the Elegance.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/jezzx.___" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919384966196" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:antojeffin2005@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919384966196" aria-label="Phone"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="about.html">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h5>Customer Service</h5>
+        <a href="#">FAQ</a>
+        <a href="#">Returns</a>
+        <a href="tracking.html">Track Order</a>
+        <a href="#">Size Guide</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms & Conditions</a>
+        <a href="legal.html#returns">Return Policy</a>
+        <a href="legal.html#shipping">Shipping Policy</a>
+        <a href="legal.html#cookies">Cookie Policy</a>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Stay in the Loop</h5>
+        <form onsubmit="subscribeNewsletter(event)" class="footer-form">
+          <input type="email" placeholder="Your email..." required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="payment-icons">
+          <span>💳 UPI</span><span>Visa</span><span>MC</span><span>RuPay</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with ❤️ in India &nbsp;|&nbsp; © 2025 Jesmi Élite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/919384966196?text=Hi%20Jesmi%20%C3%89lite!%20I%20need%20help%20with%20my%20order%20%F0%9F%91%97" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-pulse"></span>
+  </a>
+
+  <!-- Bottom Mobile Nav -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mob-nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="#" class="mob-nav-item" id="mobSearch"><i class="fas fa-search"></i><span>Search</span></a>
+    <a href="account.html?tab=wishlist" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+    <a href="cart.html" class="mob-nav-item"><i class="fas fa-shopping-bag"></i><span>Cart</span></a>
+    <a href="account.html" class="mob-nav-item"><i class="fas fa-user"></i><span>Account</span></a>
+  </nav>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

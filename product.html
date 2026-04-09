@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Jesmi Élite</title>
+  <meta name="description" content="Shop luxury women's fashion on Jesmi Élite. View product details, select size, read reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pdp-wrap { max-width:1300px; margin:0 auto; padding:40px 28px 80px; display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+    .pdp-gallery { }
+    .main-img { width:100%; height:500px; object-fit:cover; border-radius:var(--radius); background:var(--glass); margin-bottom:12px; cursor:zoom-in; transition:transform 0.3s; border:1px solid var(--glass-border); }
+    .main-img:hover { transform:scale(1.01); }
+    .thumb-strip { display:flex; gap:10px; }
+    .thumb { width:72px; height:72px; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; transition:var(--transition); }
+    .thumb:hover, .thumb.active { border-color:var(--accent); }
+    .pdp-info { display:flex; flex-direction:column; gap:16px; }
+    .pdp-brand-tag { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); }
+    .pdp-name { font-family:var(--font-display); font-size:2rem; font-weight:800; color:#fff; line-height:1.2; }
+    .pdp-sku { font-size:0.75rem; color:var(--text-muted); }
+    .pdp-rating-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .pdp-price-row { display:flex; align-items:baseline; gap:14px; }
+    .pdp-price { font-family:var(--font-display); font-size:2rem; font-weight:900; color:#fff; }
+    .pdp-mrp { font-size:1rem; color:var(--text-muted); text-decoration:line-through; }
+    .pdp-off { font-size:0.9rem; font-weight:700; color:#4ade80; background:rgba(74,222,128,0.1); padding:3px 10px; border-radius:20px; }
+    .pdp-size-section h4 { font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+    .size-guide-link { color:var(--accent); cursor:pointer; font-weight:500; }
+    .size-grid { display:flex; gap:8px; flex-wrap:wrap; }
+    .size-btn { padding:8px 16px; border:1.5px solid var(--glass-border); border-radius:8px; color:var(--text-muted); font-size:0.85rem; font-weight:500; cursor:pointer; transition:var(--transition); background:transparent; }
+    .size-btn:hover, .size-btn.active { border-color:var(--accent); color:#fff; background:rgba(155,48,255,0.2); }
+    .size-btn.unavailable { opacity:0.3; text-decoration:line-through; cursor:not-allowed; }
+    .qty-row { display:flex; align-items:center; gap:12px; }
+    .qty-control { display:flex; align-items:center; gap:0; border:1px solid var(--glass-border); border-radius:8px; overflow:hidden; }
+    .qty-btn { width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#fff; cursor:pointer; background:var(--glass); transition:var(--transition); font-size:1rem; }
+    .qty-btn:hover { background:var(--accent); }
+    .qty-val { width:48px; text-align:center; font-size:1rem; font-weight:600; color:#fff; background:rgba(255,255,255,0.05); height:40px; display:flex; align-items:center; justify-content:center; }
+    .pdp-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-buy-now { background:linear-gradient(135deg,#ff6eb4,var(--accent)); color:#fff; padding:16px 32px; border-radius:50px; font-weight:700; font-size:1rem; cursor:pointer; transition:var(--transition); flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-buy-now:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(255,110,180,0.4); }
+    .pdp-action-icons { display:flex; gap:10px; }
+    .pdp-trust { display:flex; gap:16px; flex-wrap:wrap; padding:16px; background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; backdrop-filter:blur(10px); }
+    .pdp-trust-item { display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted); }
+    .pdp-trust-item i { color:var(--accent); }
+    .pdp-tabs { border-bottom:1px solid var(--glass-border); display:flex; gap:0; flex-wrap:wrap; }
+    .pdp-tab { padding:12px 20px; font-size:0.85rem; font-weight:500; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; transition:var(--transition); }
+    .pdp-tab.active, .pdp-tab:hover { color:#fff; border-bottom-color:var(--accent); }
+    .tab-content { display:none; padding:20px 0; }
+    .tab-content.active { display:block; color:var(--text-muted); line-height:1.8; font-size:0.9rem; }
+    .pincode-row { display:flex; gap:10px; align-items:center; }
+    .pincode-input { background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); color:#fff; padding:10px 14px; border-radius:8px; font-size:0.85rem; width:140px; outline:none; }
+    .reviews-section { max-width:1300px; margin:0 auto; padding:0 28px 80px; }
+    .review-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; padding:20px; margin-bottom:16px; }
+    .review-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .reviewer-name { font-weight:600; color:#fff; }
+    @media(max-width:768px) { .pdp-wrap{grid-template-columns:1fr;gap:24px} .main-img{height:320px} .pdp-actions{flex-direction:column} }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+  <div class="announcement-bar"><div class="ticker-wrapper"><div class="ticker"><span>✨ Free Shipping above ₹999 &nbsp;|&nbsp; 💎 ELITE10 for 10% off &nbsp;|&nbsp; 🔄 Easy Returns &nbsp;|&nbsp; ✨ Free Shipping above ₹999 &nbsp;|&nbsp; 💎 ELITE10 for 10% off &nbsp;|&nbsp; 🔄 Easy Returns</span></div></div></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><a href="index.html"><span class="logo-icon">♛</span><span class="logo-text">Jesmi <em>Élite</em></span></a></div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="collections.html?filter=new" class="nav-link">New Arrivals</a>
+        <a href="collections.html?filter=sale" class="nav-link nav-sale">Sale 🔥</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <a href="account.html?tab=wishlist" class="nav-icon-btn"><i class="fas fa-heart"></i><span class="badge" id="wishlistBadge"></span></a>
+        <a href="cart.html" class="nav-icon-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge"></span></a>
+        <a href="account.html" class="nav-icon-btn"><i class="fas fa-user"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div style="max-width:1300px;margin:0 auto;padding:20px 28px 0;font-size:0.8rem;color:var(--text-muted);">
+    <a href="index.html" style="color:var(--text-muted)">Home</a> / <a href="collections.html" style="color:var(--text-muted)">Collections</a> / <span style="color:var(--accent-light)">Royal Silk Lehenga</span>
+  </div>
+
+  <div class="pdp-wrap">
+    <!-- Gallery -->
+    <div class="pdp-gallery">
+      <img src="images/category_ethnic.png" alt="Royal Silk Lehenga" class="main-img" id="mainImg" />
+      <div class="thumb-strip">
+        <img src="images/category_ethnic.png" alt="" class="thumb active" onclick="changeImg(this,'images/category_ethnic.png')" />
+        <img src="images/products_collection.png" alt="" class="thumb" onclick="changeImg(this,'images/products_collection.png')" />
+        <img src="images/category_western.png" alt="" class="thumb" onclick="changeImg(this,'images/category_western.png')" />
+        <img src="images/hero_fashion.png" alt="" class="thumb" onclick="changeImg(this,'images/hero_fashion.png')" />
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="pdp-info">
+      <p class="pdp-brand-tag">✨ Jesmi Élite Exclusive</p>
+      <span class="product-badge badge-new">✨ New Arrival</span>
+      <h1 class="pdp-name">Royal Silk Lehenga</h1>
+      <p class="pdp-sku">SKU: JE-ETH-001 &nbsp;|&nbsp; Category: Ethnic Wear</p>
+
+      <div class="pdp-rating-row">
+        <span class="stars">★★★★★</span>
+        <span style="font-size:0.9rem;color:#fff;font-weight:600;">4.9</span>
+        <a href="#reviews" style="font-size:0.82rem;color:var(--accent)">128 Reviews</a>
+        <span style="font-size:0.75rem;color:#4ade80;">✓ In Stock</span>
+      </div>
+
+      <div class="pdp-price-row">
+        <span class="pdp-price">₹4,299</span>
+        <span class="pdp-mrp">₹7,999</span>
+        <span class="pdp-off">46% OFF</span>
+      </div>
+
+      <!-- Size -->
+      <div class="pdp-size-section">
+        <h4>Select Size <span class="size-guide-link">Size Guide ↗</span></h4>
+        <div class="size-grid">
+          <button class="size-btn">XS</button>
+          <button class="size-btn active">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+          <button class="size-btn unavailable">XXL</button>
+        </div>
+      </div>
+
+      <!-- Qty -->
+      <div class="qty-row">
+        <span style="font-size:0.82rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">Quantity</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+          <span class="qty-val" id="qtyVal">1</span>
+          <button class="qty-btn" onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="pdp-actions">
+        <button class="btn-primary glow-btn" style="flex:1;justify-content:center;" onclick="addToCart(1); showToast('🛍️ Added to Cart!');">
+          <i class="fas fa-shopping-bag"></i> Add to Cart
+        </button>
+        <button class="btn-buy-now" onclick="location.href='checkout.html'">
+          <i class="fas fa-bolt"></i> Buy Now
+        </button>
+      </div>
+      <div class="pdp-action-icons">
+        <button class="nav-icon-btn" onclick="toggleWishlist(1, this)" title="Add to Wishlist"><i class="far fa-heart"></i><span style="font-size:0.8rem;margin-left:4px;">Wishlist</span></button>
+        <button class="nav-icon-btn" onclick="showToast('🔗 Link copied!')" title="Share"><i class="fas fa-share-alt"></i><span style="font-size:0.8rem;margin-left:4px;">Share</span></button>
+      </div>
+
+      <!-- Delivery -->
+      <div class="pdp-size-section">
+        <h4>Check Delivery</h4>
+        <div class="pincode-row">
+          <input type="text" placeholder="Enter pincode..." class="pincode-input" maxlength="6" />
+          <button class="btn-ghost" style="padding:10px 18px;font-size:0.82rem;" onclick="showToast('✅ Delivery available! Expected in 3-5 days.')">Check</button>
+        </div>
+      </div>
+
+      <!-- Trust -->
+      <div class="pdp-trust">
+        <div class="pdp-trust-item"><i class="fas fa-shipping-fast"></i> Free shipping above ₹999</div>
+        <div class="pdp-trust-item"><i class="fas fa-undo-alt"></i> 15-day easy returns</div>
+        <div class="pdp-trust-item"><i class="fas fa-lock"></i> Secure payment</div>
+        <div class="pdp-trust-item"><i class="fas fa-money-bill-wave"></i> COD available</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="pdp-tabs">
+        <button class="pdp-tab active" onclick="switchTab(this,'desc')">Description</button>
+        <button class="pdp-tab" onclick="switchTab(this,'size-fit')">Size & Fit</button>
+        <button class="pdp-tab" onclick="switchTab(this,'fabric')">Fabric & Care</button>
+        <button class="pdp-tab" onclick="switchTab(this,'shipping')">Shipping</button>
+      </div>
+      <div class="tab-content active" id="tab-desc">
+        <p>The Royal Silk Lehenga is a masterpiece of Indian craftsmanship. Crafted from premium Kanjivaram silk, this lehenga features intricate zardozi embroidery and a flared skirt that creates a breathtaking silhouette. Perfect for weddings, festive occasions, and grand celebrations.</p>
+        <ul style="margin-top:12px;padding-left:20px;">
+          <li>Premium Kanjivaram silk fabric</li>
+          <li>Intricate zardozi embroidery</li>
+          <li>Fully lined inner layer for comfort</li>
+          <li>Includes: Lehenga skirt + blouse + dupatta</li>
+          <li>Available in Deep Purple, Emerald Green, and Royal Red</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="tab-size-fit"><p>This lehenga has a semi-flared silhouette. The blouse is fitted and the skirt has a drawstring waist. We recommend your usual size. See our <strong>Size Guide</strong> for exact measurements. Model (5'6") is wearing size S.</p></div>
+      <div class="tab-content" id="tab-fabric"><p><strong>Fabric:</strong> 100% Kanjivaram Silk (outer), Cotton lining (inner)<br/><strong>Care:</strong> Dry clean only. Do not wring. Store in a muslin bag away from direct sunlight. Avoid perfume spray directly on fabric.</p></div>
+      <div class="tab-content" id="tab-shipping"><p><strong>Free standard shipping</strong> on orders above ₹999 (3-5 business days).<br/>Express delivery available for ₹99 (1-2 days).<br/>Same-day delivery available in Mumbai, Bangalore, Delhi, Chennai (pin code-dependent).<br/>International shipping: 7-14 days.</p></div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="reviews-section" id="reviews">
+    <h2 style="font-family:var(--font-display);font-size:1.6rem;color:#fff;margin-bottom:24px;">Customer Reviews <span class="accent">(128)</span></h2>
+    <div style="display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;margin-bottom:32px;flex-wrap:wrap;">
+      <div style="text-align:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;backdrop-filter:blur(10px);">
+        <p style="font-family:var(--font-display);font-size:3rem;font-weight:900;color:#fff;">4.9</p>
+        <p style="color:#FFD700;font-size:1.2rem;margin-bottom:4px;">★★★★★</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);">128 reviews</p>
+      </div>
+      <div>
+        <div class="review-card">
+          <div class="review-header">
+            <div><span class="reviewer-name">Priya S.</span> &nbsp;<span style="font-size:0.75rem;color:var(--text-muted);">📍 Mumbai &nbsp;|&nbsp; Verified Purchase ✓</span></div>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">"Absolutely stunning lehenga! The fabric quality is top-notch and the embroidery is so detailed. Got endless compliments at my friend's wedding. Will definitely order more from Jesmi Élite! 💜"</p>
+          <p style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:8px;">2 weeks ago</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div><span class="reviewer-name">Ananya R.</span> &nbsp;<span style="font-size:0.75rem;color:var(--text-muted);">📍 Bangalore &nbsp;|&nbsp; Verified Purchase ✓</span></div>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">"Ordered the M size and it fits perfectly! Packaging was beautiful — felt like opening a luxury gift. The colours are even richer in person. Super fast delivery too!"</p>
+          <p style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:8px;">1 month ago</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- You May Also Like -->
+  <div style="max-width:1300px;margin:0 auto;padding:0 28px 80px;">
+    <h2 style="font-family:var(--font-display);font-size:1.6rem;color:#fff;margin-bottom:24px;">You May Also <span class="accent">Like</span></h2>
+    <div class="products-grid" id="relatedGrid"></div>
+  </div>
+
+  <a href="https://wa.me/919384966196?text=Hi%20Jesmi%20%C3%89lite!%20I%20need%20help%20with%20my%20order%20%F0%9F%91%97" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="wa-pulse"></span></a>
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mob-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="collections.html" class="mob-nav-item"><i class="fas fa-th-large"></i><span>Shop</span></a>
+    <a href="account.html?tab=wishlist" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+    <a href="cart.html" class="mob-nav-item"><i class="fas fa-shopping-bag"></i><span>Cart</span></a>
+    <a href="account.html" class="mob-nav-item"><i class="fas fa-user"></i><span>Account</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { initCursor(); initNavbar(); initMobileMenu(); updateBadges(); renderProducts('relatedGrid', products.slice(1,5)); });
+    function changeImg(thumb, src) {
+      document.getElementById('mainImg').src = src;
+      document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+    let qty = 1;
+    function changeQty(d) { qty = Math.max(1, qty + d); document.getElementById('qtyVal').textContent = qty; }
+    function switchTab(btn, id) {
+      document.querySelectorAll('.pdp-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-'+id).classList.add('active');
+    }
+    document.querySelectorAll('.size-btn:not(.unavailable)').forEach(btn => {
+      btn.addEventListener('click', () => { document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); });
+    });
+  </script>
+</body>
+</html>
